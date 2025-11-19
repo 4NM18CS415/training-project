@@ -1,0 +1,63 @@
+<!-- Using FormGroup -->
+<!--<form [formGroup]="signUpForm" (ngSubmit)="onSubmit(signUpForm)">
+    <label for="username">Email:</label>
+    <input type="text" id="username" formControlName="email" />
+    <br /><br />
+    <span style="color: red;" *ngIf="signUpForm.get('email')?.invalid && signUpForm.get('email')?.touched">Email is not
+        Valid</span>
+    <br /><br />
+    <label for="password">Password:</label>
+    <input type="password" id="password" formControlName="password" />
+    <br /><br />
+    <span style="color: red;"
+        *ngIf="signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched">Password must be between 6
+        and 12 characters</span><br /><br />
+    <span style="color: red;"
+        *ngIf="signUpForm.get('password')?.errors?.['required'] && signUpForm.get('password')?.touched">Password is
+        required</span>
+    <button type="submit" [disabled]="!signUpForm.valid">Submit</button>
+    <button type="button" (click)="showForm(signUpForm)" style="margin-left: 10px;">Show Form</button>
+</form>
+
+<section *ngIf="submitSuccess" style="margin-top: 20px; color: green;">
+    <strong>Form submitted successfully!</strong>
+</section> -->
+
+<!-- Using Form Builder -->
+<form [formGroup]="signUpForm">
+    <div class="form-container">
+        <h1> Sign In Form</h1>
+        <div *ngIf="currentStep === 0" formGroupName="step1" class="step-group">
+            <div>
+                <label for="name">Name:</label><br />
+                <input formControlName="name" placeholder="Name" id="name" />
+            </div>
+            <div>
+                <label for="email">Email:</label><br />
+                <input formControlName="email" placeholder="Email" id="email" /><br /><br />
+                <span style="color: red;"
+                    *ngIf="signUpForm.get('step1')?.get('email')?.invalid && signUpForm.get('step1')?.get('email')?.touched">Email
+                    is not
+                    Valid</span>
+            </div>
+        </div>
+
+        <div *ngIf="currentStep === 1" formGroupName="step2" class="step-group">
+            <input formControlName="address" placeholder="Address" />
+            <input formControlName="city" placeholder="City" />
+        </div>
+
+        <div *ngIf="currentStep === 2" formGroupName="step3" class="step-group">
+            <input formControlName="cardNumber" placeholder="Card Number" />
+            <input formControlName="expiry" placeholder="Expiry Date" />
+        </div>
+        <div class="button-group">
+            <button type="button" (click)="prevStep()" [disabled]="currentStep === 0">Back</button>
+            <button type="button" (click)="nextStep()" *ngIf="currentStep < 2"
+                [disabled]="!getCurrentStepGroup().valid">Next</button>
+            <button type="submit" (click)="submit()" *ngIf="currentStep === 2">Submit</button>
+        </div>
+    </div>
+
+
+</form>
