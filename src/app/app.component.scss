@@ -1,26 +1,30 @@
-.navbar{
+.navbar {
     background-color: lightcyan;
     padding: 10px;
 }
-.custom-input{
+
+.custom-input {
     width: 309px;
     height: 47px;
     border-radius: 4px;
     border-width: 1px;
     padding-left: 10px;
-    border: 1px solid  #6F6F6F;
+    border: 1px solid #6F6F6F;
     background-color: #F2F2F2;
     color: red;
 }
-.active{
-    color:green;
+
+.active {
+    color: green;
     font-size: 40px
 }
-.inactive{
-    color:red;
+
+.inactive {
+    color: red;
     font-size: 40px
 }
-.unknown{
+
+.unknown {
     color: brown;
     font-size: 40px
 }
